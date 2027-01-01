@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>BodyOS body map</title>
+<style>
+:root{color-scheme:light;--bg:#fbfaf7;--panel:#f1efe9;--ink:#1d2024;--ink2:#5b6068;--line:#dcd8cf;--body:#d9d5cc;--none:#f4f2ec;--none-line:#a39e93;
+--h1:#eba079;--h2:#dd7a49;--h3:#b9481d;--h4:#6f210a;--up:#cf5c2c;--flat:#aaa69d;--down:#3f74b5;--sel:#1d2024}
+:root[data-theme=dark]{color-scheme:dark;--bg:#17191c;--panel:#212428;--ink:#f0eee9;--ink2:#a8adb5;--line:#363a40;--body:#3a3f45;--none:#24282c;--none-line:#717780;
+--h1:#85442b;--h2:#b55836;--h3:#e68050;--h4:#ffc7a3;--up:#e07140;--flat:#747a82;--down:#6ba0e0;--sel:#fff}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-text-size-adjust:100%}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+:focus-visible{outline:2px solid var(--ink);outline-offset:2px;border-radius:6px}
+#app{container-type:inline-size;padding:14px}
+header{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;margin-bottom:10px}
+h1{font-size:16px;font-weight:650;margin:0 auto 0 0}
+.seg{display:inline-flex;background:var(--panel);border-radius:9px;padding:3px}
+.seg button{min-height:32px;padding:0 11px;border-radius:7px;color:var(--ink2);white-space:nowrap}
+.seg button[aria-pressed=true]{background:var(--bg);color:var(--ink);font-weight:600;box-shadow:0 1px 2px #0002}
+.bar{display:flex;flex-wrap:wrap;gap:8px;justify-content:space-between;margin-bottom:8px}
+.grid{display:grid;gap:14px}
+@container (min-width:700px){.grid{grid-template-columns:minmax(0,1.15fr) minmax(270px,1fr)}.side{max-height:600px;overflow:auto;scrollbar-width:thin}}
+@container (max-width:460px){.seg button{padding:0 9px}.bar .seg,.bar{width:100%}.bar .seg button{flex:1}}
+.stage{position:relative;display:flex;flex-direction:column;min-width:0}
+.figs{display:flex;justify-content:center;gap:1.5%;margin:0 auto}
+.figs figure{margin:0;min-width:0;text-align:center}
+.figs svg{display:block;width:100%;height:auto;overflow:visible}
+.figs figcaption{color:var(--ink2);font-size:12px;margin-top:4px}
+.r{cursor:pointer;stroke:var(--bg);stroke-width:.55;transition:fill .18s}
+.r.none{stroke:var(--none-line);stroke-width:.35;stroke-dasharray:1.3 1}
+.r:hover{filter:brightness(1.08)}
+.r.sel{stroke:var(--sel);stroke-width:1.3;stroke-dasharray:none}
+.shade{fill:#000;opacity:.13;pointer-events:none}
+canvas{width:100%;height:min(120cqw,500px);touch-action:pan-y;cursor:grab;display:block;border-radius:10px}
+canvas:active{cursor:grabbing}
+.hint{text-align:center;color:var(--ink2);font-size:12px;margin:4px 0 0}
+.legend{display:flex;flex-wrap:wrap;gap:4px 12px;justify-content:center;color:var(--ink2);font-size:12px;margin-top:10px}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:5px;vertical-align:-2px}
+.legend i.none{border:1px dashed var(--none-line)}
+h2{font-size:14px;font-weight:650;margin:0 0 6px}
+.rows{list-style:none;margin:0;padding:0}
+.row{display:grid;grid-template-columns:7.2em 1fr 5.6em;gap:10px;align-items:center;width:100%;min-height:30px;padding:3px 6px;text-align:left;border-radius:7px}
+.row:hover{background:var(--panel)}
+.row b{font-weight:500}.row span:last-child{text-align:right;color:var(--ink2);font-variant-numeric:tabular-nums;font-size:12.5px}
+.track{position:relative;height:8px;border-radius:4px;background:var(--panel)}
+.track em{position:absolute;inset:0 auto 0 0;border-radius:0 4px 4px 0}
+.track u{position:absolute;top:-3px;bottom:-3px;border:solid var(--ink2);border-width:0 1px;opacity:.55}
+.region{color:var(--ink2);font-size:12px;margin:10px 6px 2px}
+.back{color:var(--ink2);padding:6px 8px 6px 0;min-height:32px}
+.big{font-size:20px;font-weight:650;margin:2px 0 2px}
+.status{color:var(--ink2);margin:0 0 12px}
+dl{display:grid;grid-template-columns:1fr auto;gap:6px 12px;margin:0 0 14px}
+dt{color:var(--ink2)}dd{margin:0;text-align:right;font-variant-numeric:tabular-nums}
+.chart{width:100%;height:84px;display:block}
+.tip{min-height:18px;color:var(--ink2);font-size:12px;margin:2px 0 12px}
+.note{color:var(--ink2);font-size:12.5px;border-top:1px solid var(--line);padding-top:10px;margin:12px 0 0}
+.ask{display:inline-block;background:var(--ink);color:var(--bg);border-radius:8px;min-height:36px;padding:0 14px;font-weight:600}
+.msg{padding:40px 16px;text-align:center;color:var(--ink2)}
+.flag{margin:0 0 10px;padding:8px 10px;background:var(--panel);border-radius:8px}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<main id="app"><p class="msg" role="status">Loading the body map…</p></main>
+<script>window.BODYOS_DATA=/*BODYOS_DATA*/null</script>
+<script type="module">/*BODYOS_SCRIPT*/</script>
+</body>
+</html>
