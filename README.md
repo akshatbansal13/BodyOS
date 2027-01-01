@@ -4,7 +4,7 @@
 
 **A health and fitness memory for your AI assistant.**
 
-Tell it what you ate, lifted, weighed and slept. It remembers, connects the dots and tells you what to work on next.
+Track nutrition, training, sleep and body metrics in plain language. BodyOS keeps your history on your computer, analyses your trends and recommends what to focus on next.
 
 ![Node 24+](https://img.shields.io/badge/node-24%2B-3c873a) ![MCP](https://img.shields.io/badge/protocol-MCP-b9481d) ![29 tools](https://img.shields.io/badge/tools-29-444) ![Local data](https://img.shields.io/badge/data-on%20your%20computer-444)
 
@@ -55,18 +55,18 @@ It asks for a few basics (height, weight, goal, diet, equipment, injuries) and s
 
 ## Everyday use
 
-Talk normally. English, Hinglish or shorthand all work, because your assistant does the translating.
+Talk normally, in full sentences or shorthand. Both kg and lb work.
 
 | You say | BodyOS does |
 |---|---|
-| "Lunch was 2 rotis, a katori of dal and curd." | Logs the meal and shows the day's calories and protein so far |
+| "Lunch was grilled chicken, a cup of rice and a salad." | Logs the meal and shows the day's calories and protein so far |
 | "Save that as my usual lunch." | Lets you log it by name next time |
-| "Bench 3x8 at 55 kg, then lat pulldown 3x10 at 50." | Logs the workout and flags any personal record |
+| "Bench 3x8 at 135 lb, then lat pulldown 3x10 at 110." | Logs the workout and flags any personal record |
 | "Slept 11:15 to 6:45, drank 500 ml water." | Works out 7.5 hours and adds to the day's water |
-| "Aaj ka weight 77.2 kg." | Logs the weight and updates your trend |
+| "I weigh 77.2 kg today." | Logs the weight and updates your trend |
 | "Show my body map." | Opens the interactive figure |
 | "What should I improve this week?" | Ranks your top priorities with evidence |
-| "That was 3 rotis, not 2." | Corrects the entry, with undo |
+| "That was 2 cups of rice, not 1." | Corrects the entry, with undo |
 
 There are also six ready-made prompts: **Set up BodyOS**, **Daily check-in**, **Weekly review**, **Monthly review**, **Plan my next workout** and **Ask about my health data**.
 
