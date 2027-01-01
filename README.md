@@ -273,4 +273,4 @@ After changing code, run `npm run pack` and install the new file. Your records a
 
 Verified food data comes from [USDA FoodData Central](https://fdc.nal.usda.gov), which is in the public domain. Built with the [Model Context Protocol](https://modelcontextprotocol.io) SDK and MCP Apps.
 
-Released under the MIT licence.
+Made by AKSHAT BANSAL.<3
