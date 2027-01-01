@@ -3,3 +3,13 @@ dist/
 *.db
 *.db-*
 .env
+.env.*
+*.log
+
+# Private notes and personal health data
+docs/
+.bodyos/
+backup*.json
+
+# Editor tooling
+.github/modernize/

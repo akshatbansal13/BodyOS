@@ -8,7 +8,7 @@ Tell it what you ate, lifted, weighed and slept. It remembers, connects the dots
 
 ![Node 24+](https://img.shields.io/badge/node-24%2B-3c873a) ![MCP](https://img.shields.io/badge/protocol-MCP-b9481d) ![29 tools](https://img.shields.io/badge/tools-29-444) ![Local data](https://img.shields.io/badge/data-on%20your%20computer-444)
 
-<img src="docs/body-map.png" alt="BodyOS body map showing front, back and side views shaded by weekly training volume, next to a list of muscles" width="820">
+<img src="assets/body-map.png" alt="BodyOS body map showing front, back and side views shaded by weekly training volume, next to a list of muscles" width="820">
 
 </div>
 
@@ -72,7 +72,7 @@ There are also six ready-made prompts: **Set up BodyOS**, **Daily check-in**, **
 
 ## Body map
 
-<img src="docs/body-map-3d.png" alt="3D body map with the chest selected, showing its weekly sets, main exercises and measurements" width="820">
+<img src="assets/body-map-3d.png" alt="3D body map with the chest selected, showing its weekly sets, main exercises and measurements" width="820">
 
 - **Views:** front, back, side, all together, or a 3D figure you can turn.
 - **Colour by:** weekly volume, time since last trained, or change in strength.
